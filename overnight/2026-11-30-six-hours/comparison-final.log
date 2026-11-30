@@ -1,0 +1,57 @@
+Additional interior orbits 43 complete extra profiles 3245568
+Extra direct parity orbits 46 fully enumerated deep 48-words 2172207
+Frozen deep-interior scale 10041075/10030216 extra free depth-3 coefficients 140 complete parity rows 72710655
+Comparison scan-00068.npz grid 0 rows 34 worst 1866870
+Comparison scan-00068.npz grid 1 rows 27 worst 32799
+Pooled hard-profile score scan-00068.npz 6.129771778322392
+Comparison scan-00064.npz grid 0 rows 34 worst 1866870
+Comparison scan-00064.npz grid 1 rows 27 worst 32799
+Pooled hard-profile score scan-00064.npz 6.130485202377116
+Comparison scan-00040.npz grid 0 rows 34 worst 37285695
+Comparison scan-00040.npz grid 1 rows 27 worst 1522061
+Pooled hard-profile score scan-00040.npz 6.124945516795951
+Comparison scan-00060.npz grid 0 rows 36 worst 1866870
+Comparison scan-00060.npz grid 1 rows 27 worst 32799
+Pooled hard-profile score scan-00060.npz 6.129511501009115
+Comparison scan-00044.npz grid 0 rows 36 worst 1808175
+Comparison scan-00044.npz grid 1 rows 29 worst 1522061
+Pooled hard-profile score scan-00044.npz 6.125022168351329
+Comparison scan-00000.npz grid 0 rows 36 worst 37119906
+Comparison scan-00000.npz grid 1 rows 29 worst 2247726
+Pooled hard-profile score scan-00000.npz 6.130504259655292
+Comparison scan-00036.npz grid 0 rows 36 worst 1808175
+Comparison scan-00036.npz grid 1 rows 29 worst 1522061
+Pooled hard-profile score scan-00036.npz 6.126261196364713
+Comparison scan-00032.npz grid 0 rows 36 worst 1808175
+Comparison scan-00032.npz grid 1 rows 29 worst 3550586
+Pooled hard-profile score scan-00032.npz 6.126038503352041
+Comparison scan-00052.npz grid 0 rows 36 worst 1866870
+Comparison scan-00052.npz grid 1 rows 29 worst 1522061
+Pooled hard-profile score scan-00052.npz 6.125545091121072
+Comparison scan-00016.npz grid 0 rows 36 worst 37119906
+Comparison scan-00016.npz grid 1 rows 29 worst 3514634
+Pooled hard-profile score scan-00016.npz 6.11199701592381
+Comparison scan-00020.npz grid 0 rows 36 worst 1866889
+Comparison scan-00020.npz grid 1 rows 30 worst 3514634
+Pooled hard-profile score scan-00020.npz 6.112252892988178
+Comparison scan-00076.npz grid 0 rows 36 worst 1866870
+Comparison scan-00076.npz grid 1 rows 30 worst 195551
+Pooled hard-profile score scan-00076.npz 6.130507324293592
+Comparison scan-00028.npz grid 0 rows 36 worst 1866870
+Comparison scan-00028.npz grid 1 rows 30 worst 3514634
+Pooled hard-profile score scan-00028.npz 6.115194892230555
+Comparison scan-00004.npz grid 0 rows 36 worst 48
+Comparison scan-00004.npz grid 1 rows 30 worst 3550586
+Pooled hard-profile score scan-00004.npz 6.074303499924537
+Comparison scan-00080.npz grid 0 rows 38 worst 1866870
+Comparison scan-00080.npz grid 1 rows 30 worst 195551
+Pooled hard-profile score scan-00080.npz 6.134656346956297
+Comparison scan-00084.npz grid 0 rows 39 worst 1866870
+Comparison scan-00084.npz grid 1 rows 30 worst 1240074
+Pooled hard-profile score scan-00084.npz 6.135866304996247
+Comparison scan-00072.npz grid 0 rows 39 worst 1866870
+Comparison scan-00072.npz grid 1 rows 30 worst 32799
+Pooled hard-profile score scan-00072.npz 6.129947312212741
+Comparison scan-00088.npz grid 0 rows 40 worst 37119909
+Comparison scan-00088.npz grid 1 rows 31 worst 1240074
+Pooled hard-profile score scan-00088.npz 6.135977343172121

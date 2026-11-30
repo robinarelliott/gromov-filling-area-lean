@@ -1,0 +1,35 @@
+Universal filling-area lower bound
+
+Area(M) ≥ (2395288871/3855931392) π² ≈ 6.130958043535117
+The setting is an isometric filling of the full circle of circumference 2π. The signed-coarea argument applies to orientable and nonorientable compact Riemannian surfaces.
+
+The Nov. 29 starting certificate gives (591822619/962297856) π² ≈ 6.069903501007728. The gain is 0.061054542527389. The remaining gap to 2π is 0.152227263644469, closing 28.626% of the original gap.
+
+Verification
+
+The reconstructed physical table has rational boundary action 2395288871/98304 and certified norm budget 627593/16. Their ratio is the coefficient of π². The independent boundary-slice integral reproduces the action exactly.
+The winning coefficient file is dualdepth96/frontload/proof-scan-00128.json. Its SHA-256 is c2c806a7b9943577f1bc7c8e8e5a6040efbf7f7a04377dadda07b6f2b8630ac1.
+The final verification completed 38,717,504 direct profile checks and 3,311,191 parity profile checks.
+The full search verifier completed its exact check. The separate from-scratch replay of this coefficient file has not been recorded as complete at this writing.
+The strongest coefficient with a completed second 96-pair replay at this writing gives 6.129071634439836. Its transcript is strict-dualdepth64.log.
+
+Search interval
+
+The search ran from shortly after 11:26 p.m. Pacific on Nov. 29 through at least 5:27 a.m. Pacific on Nov. 30, 2026.
+The experiments included 24, 48, 96, 192, 576 and 1,152 antipodal pairs, refined distance bins, nonuniform bin boundaries, and deeper interior coefficients. Larger grids were tested directly or through positive Fourier kernels on interleaved subcircles.
+
+Sampled search result
+
+The highest value in the independent rare-profile screens was 6.136540499341 for conditional96/scan-00068.npz. This screen examined 95,715 and 105,768 profiles in the two grids. Across screens of those same coefficients, the lowest estimate was 6.129771778322. The guarantee above comes from the completed exact certificate.
+A separate stratified check of 1,160,038 profiles using integer witnesses gave 6.131942315868 for conditional96/scan-00080.npz. This covers the stated sample.
+The lowest estimate in the other screens of those coefficients was 6.134656346956.
+
+Independent replay
+
+Extract the source archive into an empty directory. Use Python 3.11 with NumPy, SciPy and Clarabel, and a C++17 compiler. Run the following commands in that directory. The first rebuilds the native kernels and the word lists, then checks their completeness. The second replays the baseline, the frozen ancestors and the winning certificate. The third recomputes the action by an independent integration.
+
+    python3.11 prepare_replay.py --audit-lists
+    python3.11 replay_certificate.py --baseline --workers 4
+    python3.11 geometry_check.py dualdepth96 dualdepth96/frontload/proof-scan-00128.json
+
+The word lists are generated locally and require several gigabytes. The included certificate_method.txt and the manuscript under geometry/ give the geometric reduction.

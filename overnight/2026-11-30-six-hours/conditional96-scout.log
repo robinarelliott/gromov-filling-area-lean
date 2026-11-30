@@ -1,0 +1,103 @@
+Additional interior orbits 43 complete extra profiles 3245568
+Extra direct parity orbits 46 fully enumerated deep 48-words 2172207
+Frozen deep-interior scale 10041075/10030216 extra free depth-3 coefficients 140 complete parity rows 72710655
+scan-00004.npz part 0 integer tested 95131 unresolved 637 strongest SDP 19708.86463795616 profile 48
+scan-00004.npz part 1 integer tested 107725 unresolved 4024 strongest SDP 19790.13935082107 profile 3324171
+independent fresh sample scan-00004.npz 6.084971936816077
+scan-00000.npz part 0 integer tested 95434 unresolved 150 strongest SDP 19628.745183069856 profile 1876678
+scan-00000.npz part 1 integer tested 106404 unresolved 44 strongest SDP 19633.075716941512 profile 2580821
+independent fresh sample scan-00000.npz 6.130504259655292
+scan-00000.npz part 0 integer tested 95448 unresolved 154 strongest SDP 19629.693142320706 profile 37119906
+scan-00000.npz part 1 integer tested 104921 unresolved 44 strongest SDP 19633.075716941512 profile 2247726
+independent fresh sample scan-00000.npz 6.130504259655292
+scan-00016.npz part 0 integer tested 85889 unresolved 87 strongest SDP 19620.88311674885 profile 37119906
+scan-00016.npz part 1 integer tested 106777 unresolved 86 strongest SDP 19658.890865852554 profile 3378587
+independent fresh sample scan-00016.npz 6.1225089925630956
+scan-00016.npz part 0 integer tested 95596 unresolved 85 strongest SDP 19620.88311674885 profile 37119906
+scan-00016.npz part 1 integer tested 105398 unresolved 74 strongest SDP 19658.890865852554 profile 3378587
+independent fresh sample scan-00016.npz 6.1225089925630956
+scan-00016.npz part 0 integer tested 95544 unresolved 89 strongest SDP 19620.88311674885 profile 37119906
+scan-00016.npz part 1 integer tested 107274 unresolved 75 strongest SDP 19658.890865852554 profile 3378587
+independent fresh sample scan-00016.npz 6.1225089925630956
+scan-00020.npz part 0 integer tested 91315 unresolved 71 strongest SDP 19617.300459127244 profile 1800008
+scan-00020.npz part 1 integer tested 105744 unresolved 34 strongest SDP 19667.679037291276 profile 1288861
+independent fresh sample scan-00020.npz 6.1196994120675186
+scan-00016.npz part 0 integer tested 95564 unresolved 94 strongest SDP 19620.88311674885 profile 37119906
+scan-00016.npz part 1 integer tested 107634 unresolved 150 strongest SDP 19689.53238100509 profile 3483689
+independent fresh sample scan-00016.npz 6.112980937328622
+scan-00000.npz part 0 integer tested 95473 unresolved 173 strongest SDP 19629.693142320706 profile 37119906
+scan-00000.npz part 1 integer tested 106131 unresolved 44 strongest SDP 19633.075716941512 profile 2320513
+independent fresh sample scan-00000.npz 6.130504259655292
+scan-00028.npz part 0 integer tested 95485 unresolved 44 strongest SDP 19614.249676304302 profile 0
+scan-00028.npz part 1 integer tested 108010 unresolved 183 strongest SDP 19681.60499766426 profile 3514634
+independent fresh sample scan-00028.npz 6.115194892230555
+scan-00032.npz part 0 integer tested 95482 unresolved 89 strongest SDP 19614.96265152279 profile 48
+scan-00032.npz part 1 integer tested 106569 unresolved 61 strongest SDP 19646.348563184954 profile 3550586
+independent fresh sample scan-00032.npz 6.126038503352041
+scan-00036.npz part 0 integer tested 95638 unresolved 108 strongest SDP 19613.57928053762 profile 48
+scan-00036.npz part 1 integer tested 105102 unresolved 18 strongest SDP 19633.380536152625 profile 3550778
+independent fresh sample scan-00036.npz 6.130029656664953
+scan-00036.npz part 0 integer tested 95616 unresolved 109 strongest SDP 19618.237324707377 profile 37297863
+scan-00036.npz part 1 integer tested 106903 unresolved 19 strongest SDP 19633.380536152625 profile 3550778
+independent fresh sample scan-00036.npz 6.130029656664953
+scan-00040.npz part 0 integer tested 83616 unresolved 101 strongest SDP 19618.66252847066 profile 37285695
+scan-00040.npz part 1 integer tested 105434 unresolved 3 strongest SDP 19613.26681618954 profile 3550778
+independent fresh sample scan-00040.npz 6.134591930155885
+scan-00040.npz part 0 integer tested 95501 unresolved 101 strongest SDP 19618.66252847066 profile 37285695
+scan-00040.npz part 1 integer tested 107324 unresolved 3 strongest SDP 19613.26681618954 profile 3550778
+independent fresh sample scan-00040.npz 6.134591930155885
+scan-00044.npz part 0 integer tested 95523 unresolved 107 strongest SDP 19615.531590361526 profile 37285695
+scan-00044.npz part 1 integer tested 105809 unresolved 4 strongest SDP 19627.27643582256 profile 1475584
+independent fresh sample scan-00044.npz 6.131889845206689
+scan-00040.npz part 0 integer tested 88781 unresolved 101 strongest SDP 19618.66252847066 profile 37285695
+scan-00040.npz part 1 integer tested 107670 unresolved 3 strongest SDP 19626.062164618415 profile 1475584
+independent fresh sample scan-00040.npz 6.13227899810577
+scan-00044.npz part 0 integer tested 95546 unresolved 106 strongest SDP 19615.531590361526 profile 37285695
+scan-00044.npz part 1 integer tested 106142 unresolved 8 strongest SDP 19649.283505904452 profile 1522061
+independent fresh sample scan-00044.npz 6.125022168351329
+scan-00052.npz part 0 integer tested 95484 unresolved 112 strongest SDP 19612.18068144342 profile 48
+scan-00052.npz part 1 integer tested 108066 unresolved 6 strongest SDP 19647.538345911773 profile 1522061
+independent fresh sample scan-00052.npz 6.125545091121072
+scan-00052.npz part 0 integer tested 94057 unresolved 112 strongest SDP 19612.18068144342 profile 48
+scan-00052.npz part 1 integer tested 106566 unresolved 7 strongest SDP 19647.538345911773 profile 1522061
+independent fresh sample scan-00052.npz 6.125545091121072
+scan-00052.npz part 0 integer tested 95442 unresolved 114 strongest SDP 19612.18068144342 profile 48
+scan-00052.npz part 1 integer tested 105056 unresolved 7 strongest SDP 19647.538345911773 profile 1522061
+independent fresh sample scan-00052.npz 6.125545091121072
+scan-00060.npz part 0 integer tested 95523 unresolved 110 strongest SDP 19612.32086571208 profile 48
+scan-00060.npz part 1 integer tested 106943 unresolved 4 strongest SDP 19623.746914377934 profile 1569893
+independent fresh sample scan-00060.npz 6.132941503130677
+scan-00064.npz part 0 integer tested 95624 unresolved 111 strongest SDP 19612.071853539317 profile 48
+scan-00064.npz part 1 integer tested 105465 unresolved 2 strongest SDP 19612.354827112107 profile 1569893
+independent fresh sample scan-00064.npz 6.136487799639321
+scan-00064.npz part 0 integer tested 81058 unresolved 113 strongest SDP 19612.071853539317 profile 48
+scan-00064.npz part 1 integer tested 107279 unresolved 2 strongest SDP 19612.354827112107 profile 1569893
+independent fresh sample scan-00064.npz 6.136487799639321
+scan-00068.npz part 0 integer tested 95715 unresolved 112 strongest SDP 19612.1420764829 profile 48
+scan-00068.npz part 1 integer tested 105768 unresolved 2 strongest SDP 19612.183658675734 profile 9086
+independent fresh sample scan-00068.npz 6.136540499340647
+scan-00068.npz part 0 integer tested 95621 unresolved 111 strongest SDP 19612.1420764829 profile 48
+scan-00068.npz part 1 integer tested 107660 unresolved 2 strongest SDP 19612.183658675734 profile 9086
+independent fresh sample scan-00068.npz 6.136540499340647
+scan-00064.npz part 0 integer tested 86454 unresolved 113 strongest SDP 19612.071853539317 profile 48
+scan-00064.npz part 1 integer tested 106206 unresolved 4 strongest SDP 19631.558048962306 profile 32799
+independent fresh sample scan-00064.npz 6.130485202377116
+scan-00076.npz part 0 integer tested 95709 unresolved 111 strongest SDP 19611.894690490262 profile 0
+scan-00076.npz part 1 integer tested 108021 unresolved 4 strongest SDP 19631.471613627655 profile 195551
+independent fresh sample scan-00076.npz 6.130507324293592
+scan-00068.npz part 0 integer tested 95654 unresolved 111 strongest SDP 19612.1420764829 profile 48
+scan-00068.npz part 1 integer tested 106509 unresolved 4 strongest SDP 19633.84015822337 profile 32799
+independent fresh sample scan-00068.npz 6.129771778322392
+scan-00080.npz part 0 integer tested 91816 unresolved 112 strongest SDP 19612.45615871253 profile 48
+scan-00080.npz part 1 integer tested 105055 unresolved 2 strongest SDP 19614.906306411343 profile 195551
+independent fresh sample scan-00080.npz 6.135674157068179
+scan-00084.npz part 0 integer tested 95682 unresolved 114 strongest SDP 19612.133285887758 profile 0
+scan-00084.npz part 1 integer tested 106872 unresolved 2 strongest SDP 19612.1703142482 profile 9086
+independent fresh sample scan-00084.npz 6.1365188828817585
+scan-00072.npz part 0 integer tested 95748 unresolved 115 strongest SDP 19611.92603402516 profile 0
+scan-00072.npz part 1 integer tested 105394 unresolved 4 strongest SDP 19633.270715299608 profile 32799
+independent fresh sample scan-00072.npz 6.129947312212741
+scan-00088.npz part 0 integer tested 95810 unresolved 113 strongest SDP 19612.018907207028 profile 48
+scan-00088.npz part 1 integer tested 107200 unresolved 2 strongest SDP 19612.166066760477 profile 9086
+independent fresh sample scan-00088.npz 6.136514829043058
+scan-00088.npz part 0 integer tested 95713 unresolved 114 strongest SDP 19612.018907207028 profile 48

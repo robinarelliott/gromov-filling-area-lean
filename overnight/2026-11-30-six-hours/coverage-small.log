@@ -1,0 +1,11 @@
+24-pair cached panels match [12, 1288, 47662, 41686, 34970, 538340, 519989]
+n=12 q=2 root=4 orbits=52580 rooted=126270 independent-DP=126270 PASS
+n=12 q=2 root=5 orbits=160600 rooted=411520 independent-DP=411520 PASS
+n=12 q=2 root=6 orbits=364678 rooted=1007886 independent-DP=1007886 PASS
+n=12 q=2 root=7 orbits=616484 rooted=1872568 independent-DP=1872568 PASS
+n=12 q=2 root=8 orbits=739345 rooted=2574052 independent-DP=2574052 PASS
+n=12 q=2 root=9 orbits=509399 rooted=2332982 independent-DP=2332982 PASS
+n=12 q=2 root=10 orbits=87004 rooted=788814 independent-DP=788814 PASS
+n=12 q=2 root=11 orbits=102 rooted=2048 independent-DP=2048 PASS
+n=48 q=1 root=0 orbits=24 rooted=48 independent-DP=48 PASS
+n=48 q=1 root=1 orbits=9154 rooted=19456 independent-DP=19456 PASS

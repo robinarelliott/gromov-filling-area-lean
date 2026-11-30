@@ -1,0 +1,65 @@
+{
+  "family": "dualdepth96",
+  "certificate": "dualdepth96/frontload/proof-scan-00128.json",
+  "sha256": "c2c806a7b9943577f1bc7c8e8e5a6040efbf7f7a04377dadda07b6f2b8630ac1",
+  "ratio": "2395288871/3855931392",
+  "area": "6.130958043535117",
+  "action": "2395288871/98304",
+  "physical_budget": "627593/16",
+  "profiles": [
+    38717504,
+    3311191
+  ],
+  "baseline_ratio": "591822619/962297856",
+  "baseline_area": "6.069903501007728",
+  "gain": "0.061054542527389",
+  "gap_to_two_pi": "0.152227263644469",
+  "fraction_of_original_gap_closed": "0.286262310054672",
+  "recorded_at": "2026-11-30T05:27:45.429418-08:00",
+  "search_began_approximately": "2026-11-29T23:26:00-08:00",
+  "search_through": "2026-11-30T05:27:20-08:00",
+  "strict_replay_logs": [],
+  "strongest_completed_second_96_pair_replay": {
+    "ratio": "798429419/1285705728",
+    "area": "6.129071634439836",
+    "log": "strict-dualdepth64.log"
+  },
+  "sampled_candidate": {
+    "estimate": 6.136540499340647,
+    "lowest_same_candidate_screen": 6.129771778322392,
+    "family": "conditional96",
+    "source": "scan-00068.npz",
+    "screened_words": [
+      95715,
+      105768
+    ],
+    "log": "conditional96-scout.log",
+    "scope": "Best recorded in the independent rare-profile screens. Some numerically unresolved sampled rows were subsampled for the SDP step. The estimate is not a universal bound."
+  },
+  "stratified_integer_sample": {
+    "family": "conditional96",
+    "source": "scan-00080.npz",
+    "profiles": 1160038,
+    "area": 6.131942315868375,
+    "log": "wide-conditional-80.log",
+    "hard_profile_estimate": 6.134656346956297
+  },
+  "completed_stratified_samples": [
+    {
+      "family": "conditional96",
+      "source": "scan-00064.npz",
+      "profiles": 1160002,
+      "area": 6.131918670261845,
+      "log": "wide-conditional-screen.log",
+      "hard_profile_estimate": 6.130485202377116
+    },
+    {
+      "family": "conditional96",
+      "source": "scan-00080.npz",
+      "profiles": 1160038,
+      "area": 6.131942315868375,
+      "log": "wide-conditional-80.log",
+      "hard_profile_estimate": 6.134656346956297
+    }
+  ]
+}

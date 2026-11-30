@@ -1,0 +1,700 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=.95in,top=.82in,bottom=.82in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{fvextra}
+% Build alongside the two supplement files or from the project artifacts directory.
+\newcommand{\suppdir}{../overnight/2026-11-30-six-hours/}
+\IfFileExists{filling-area-replay.zip}{\def\replayfile{filling-area-replay.zip}}%
+  {\edef\replayfile{\suppdir filling-area-replay.zip}}
+\IfFileExists{prestrict-dual128.log}{\def\transcriptfile{prestrict-dual128.log}}%
+  {\edef\transcriptfile{\suppdir prestrict-dual128.log}}
+\edef\attachreplay{\noexpand\textattachfile[mimetype={application/zip},
+  ucfilespec={filling-area-replay.zip},description={96-pair certificate and replay code}]{\replayfile}}
+\edef\attachtranscript{\noexpand\textattachfile[mimetype={text/plain},
+  ucfilespec={prestrict-dual128.log},description={Independent replay transcript}]{\transcriptfile}}
+\usepackage[no-math]{fontspec}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs,tabularx}
+\usepackage[colorlinks=true,linkcolor=teal!75!black,urlcolor=teal!75!black]{hyperref}
+\usepackage{attachfile2}
+
+\hypersetup{pdfauthor={Robin Elliott},
+  pdftitle={Signed coarea bounds for Gromov's filling area conjecture}}
+\definecolor{muted}{HTML}{46575D}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Gromov's filling-area problem}
+\fancyhead[R]{\small\color{muted}24 and 96 antipodal pairs}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Ztwo}{\mathbb{Z}/2\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{16}{19}\selectfont\bfseries Signed coarea bounds for Gromov's filling area conjecture}\\[7pt]
+{\large Robin Elliott}\\[4pt]
+{\small 30 November 2026}
+\end{center}
+
+\begin{abstract}
+Every compact Riemannian surface that isometrically fills the circle of length
+\(2\pi\) has area at least \((2395288871/3855931392)\pi^2\approx6.130958\).
+We give two finite certificates. A compact table on 24 antipodal pairs gives
+\(6.066030\) to six decimal places, and a construction on 96 pairs gives the
+stronger bound. Both apply to orientable and nonorientable fillings.
+Using a signed norm estimate with 56 antipodal pairs, Tang reported
+a lower bound of approximately \(6.0657\) for orientable fillings of arbitrary
+genus~\cite{tang}. Our reflection argument converts his norm estimate into
+a bound on the sum of absolute Jacobians. Coarea and winding number modulo two then
+give the area inequality. We include the 24-pair weights and Python verifier
+in the appendices and supply the 96-pair coefficients and exact replay code
+as an electronic supplement.
+GPT-6.2 Astra and GPT-6.2 Sol were used in this work.
+\end{abstract}
+
+\section*{Introduction}
+In~\cite{gromov}, Gromov conjectured that every orientable isometric filling of the circle of
+length \(2\pi\) has area at least \(2\pi\), the area of the unit hemisphere.
+The sharp bound is known for disks~\cite[pp.~59--60]{gromov} and for
+orientable genus-one fillings~\cite{bangert}. The table compares lower
+bounds for isometric fillings of the full circle across arbitrary genera.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.07}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l
+  >{\raggedright\arraybackslash}p{.147\linewidth}
+  >{\raggedright\arraybackslash}p{.182\linewidth}
+  c
+  >{\raggedright\arraybackslash}p{.128\linewidth}
+  c
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Year/month & Authors & Bound on area &
+\shortstack{\footnotesize Includes\\\footnotesize nonorientable\\\footnotesize fillings?}
+& Method & \shortstack{\footnotesize \# pairs of\\\footnotesize antipodal\\\footnotesize points used} & Caveats \\
+\midrule
+1983 & Gromov~\cite{gromov} & \(\ge\pi\) &
+\(\checkmark\) & Flat-domain comparison & \textemdash & \\
+2004/05 & Ivanov and Katz~\cite{ivanovkatz} &
+\(\ge\pi^2/2\approx4.9348\) &
+\(\checkmark\) & Two distance coordinates & 2 & \\
+2026/02 & Briggs and Wells~\cite{briggs} &
+\(\ge\sqrt{3}\pi^2/4\approx4.2737\) &
+\(\checkmark\) & Menger's theorem & \textemdash & \\
+2026/09 & Chen, Li and Zhong~\cite{chen} &
+\(\ge14\zeta(3)/\pi\approx5.3568\) &
+\(\checkmark\) & Fourier Jacobians & All & \\
+2026/09 & Chen, Li and Zhong~\cite{chen} &
+\(>270077/50000\) \((\approx5.4015)\) &
+\(\boldsymbol{\times}\) & Cubic Fourier term & All & \\
+2026/10 & Z\"ust~\cite{zuest} &
+\(\ge11\pi^2/20\approx5.4283\) &
+\(\checkmark\) & Polyhedral calibration & 4 & \\
+2026/11 & Tang~\cite{tang} & \(\ge C_{\mathrm{Tang}}\approx6.0657\) &
+\(\boldsymbol{\times}^{*}\) & Antipodal forms & 56 &
+Reported. Appendix~A supplement unavailable. \\
+2026/11 & \textemdash & \(\ge \frac{587\,145\,653}{955\,302\,768}\,\pi^2\)\newline\(\approx6.0660\) &
+\(\checkmark\) & Signed coarea & 24 &
+Weights in appendix. \\
+2026/11 & \textemdash & \(\ge C_{96}\)\newline\((\approx6.1310)\) &
+\(\checkmark\) & Signed coarea & 96 & Exact replay in supplement. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize \emph{All} denotes the continuum of antipodal pairs. A dash indicates no fixed count.
+\(^{*}\) This paper shows that Tang's method extends to nonorientable fillings, conditional on his finite certificate (Proposition~5.1).
+\end{minipage}
+\end{center}
+
+\newpage
+\begin{theorem}\label{thm:main}
+Let \(M\) be a compact connected Riemannian surface with one boundary
+component of length \(2\pi\). For \(n\in\{24,96\}\), let
+\(p_0,\ldots,p_{2n-1}\) be equally spaced boundary points in arclength order.
+If \(d_M(p_i,p_{i+n})=\pi\) for \(0\le i<n\), then
+\(\Area(M)\ge C_n\), regardless of orientability, where
+\[
+ C_{24}=\frac{587\,145\,653}{955\,302\,768}\,\pi^2\approx6.066030,
+ \qquad
+ C_{96}=\frac{2\,395\,288\,871}{3\,855\,931\,392}\,\pi^2\approx6.130958 .
+\]
+In particular, every isometric filling of the full circle satisfies the
+96-pair bound.
+\end{theorem}
+
+Z\"ust~\cite[\S4]{zuest} represents the circle by centered distances to
+equally spaced anchors in a maximum-norm space. The resulting polygon
+projects onto the boundary of a rectangle in each pair of coordinates.
+We extend these coordinates to the filling using half the difference
+of the distances to opposite anchors. Tang's signed norm estimate
+\eqref{eq:tang-norm} controls the weighted Jacobians. The area formula
+and mod-two winding yield the same bound for nonorientable fillings.
+
+\section{Distance coordinates and boundary action}
+
+Put \(h=\pi/n\) and use indices modulo \(2n\). Define
+\[
+ f_i(x)=\tfrac12\bigl(d_M(x,p_{i+n})-d_M(x,p_i)\bigr),\qquad X_i=f_i/h.
+\]
+Each \(f_i\) is 1-Lipschitz, \(f_{i+n}=-f_i\), and
+\(|f_i|\le\pi/2\) by the triangle inequality.
+The anchor spacing gives \(|X_{i+1}-X_i|\le1\), including the
+last step to \(X_n=-X_0\). For a boundary point \(p\), the upper bounds by
+shorter boundary arcs and the inequality \(d_M(p_i,p)+d_M(p,p_{i+n})\ge\pi\)
+force both boundary distances to equal those on the circle. Thus
+\(f_i(p)=\pi/2-d_{S^1}(p,p_i)\).
+
+For \(i<j\) and \(d=j-i\), the boundary map \((X_i,X_j)\) traverses the
+boundary of
+\[
+ R_d=\{(s,t):|s-t|\le d,\ |s+t|\le n-d\}
+\]
+once counterclockwise. Its four straight edges join the images of
+\(p_i,p_j,p_{i+n},p_{j+n}\), in that order. Partition \([-n/2,n/2]\) into \(m\) equal intervals
+\(I_a\) (with endpoints omitted), numbered from \(a=0\) to \(m-1\).
+The 24-pair table uses \(m=48\), and the 96-pair table uses \(m=96\).
+For physical weights \(w_{d,a,b}\), the unnormalized boundary action is
+\begin{equation}\label{eq:action}
+ \mathcal B=h^2\sum_{d=1}^{n-1}(n-d)
+   \sum_{a,b=0}^{m-1} w_{d,a,b}\,|R_d\cap(I_a\times I_b)| .
+\end{equation}
+
+\section{Coarea with signed weights}
+
+We give the argument for any \(n\) and any finite interval grid in the
+distance coordinates so that it applies to both examples and to the comparison with Tang below.
+At a point with labels \(a_i\), let \(W\) be the skew-symmetric matrix with
+\(W_{ij}=w_{j-i,a_i,a_j}\) for \(i<j\). For a fixed profile we seek a
+number \(B\) such that for all planar vectors \(v_i\) in the unit disk,
+\begin{equation}
+ \left|\sum_{i<j}W_{ij}\det(v_i,v_j)\right|\le B.
+ \label{eq:norm}
+\end{equation}
+Coefficients incident to a coordinate on a grid line are set to zero.
+
+Tang~\cite[Proposition~3.1]{tang} bounds the signed norm, the maximum of
+the left side of \eqref{eq:norm} over all tuples of unit-disk vectors.
+For a real diagonal matrix \(D\), his estimate is
+\begin{equation}\label{eq:tang-norm}
+ D+\frac{\mathrm i}{2}W\succeq 0
+ \quad\Longrightarrow\quad
+ \max_{\lvert v_i\rvert\le 1}
+ \left|\sum_{i<j}W_{ij}\det(v_i,v_j)\right|
+ \le \operatorname{tr}D.
+\end{equation}
+
+\begin{lemma}\label{lem:rows}
+The bound \eqref{eq:norm} implies
+\[
+ \frac12\sum_i\left|\sum_j W_{ij}\det(v_i,v_j)\right|\le B.
+\]
+\end{lemma}
+\begin{proof}
+Write \(R_i=\sum_jW_{ij}\det(v_i,v_j)\) and split the indices into
+\(P=\{i:R_i\ge0\}\) and \(N=\{i:R_i<0\}\). In the expansion of
+\(\frac12(\sum_{i\in P}R_i-\sum_{i\in N}R_i)\), the terms crossing
+between \(P\) and \(N\) cancel. The surviving terms are the signed sum
+within \(P\) minus the signed sum within \(N\).
+Reflect the vectors in \(N\) across a fixed line. Form a second vector
+tuple by also negating all the reflected vectors. Both operations preserve
+the individual lengths. The average of the two signed sums in
+\eqref{eq:norm} preserves the \(P\) terms, reverses the \(N\) terms,
+and cancels the terms crossing between the groups. The average therefore
+equals \(\frac12\sum_i|R_i|\) and is at most \(B\).
+\end{proof}
+
+For an interval \(hI_b=(\ell_b,r_b)\), put
+\(P_b(s)=\min\{\max\{s-\ell_b,0\},r_b-\ell_b\}\).
+For fixed \(i,a\) define the Lipschitz function
+\[
+ H_{i,a}=\sum_{j\ne i}\sum_b w_{ij}^{ab}P_b(f_j),\qquad
+ w_{ij}^{ab}=
+ \begin{cases}w_{j-i,a,b},&i<j,\\-w_{i-j,b,a},&j<i.\end{cases}
+\]
+On \(\{f_i\in hI_a\}\), the coefficient of \(\dd f_i\wedge\dd H_{i,a}\)
+in a local orthonormal frame is \(R_i\) with \(v_i=\nabla f_i\).
+The differential of a Lipschitz function vanishes almost everywhere on
+each of its level sets, so this also gives the convention on grid lines.
+
+For \(t\in(-\pi/2,\pi/2)\), the boundary fiber \(f_i=t\) consists of two
+points \(p_t,q_t\), on the increasing and decreasing arcs, respectively.
+Every point \((t,y)\) with \(y\) strictly between \(H_{i,a}(p_t)\) and
+\(H_{i,a}(q_t)\) has a preimage under \((f_i,H_{i,a})\).
+Indeed, a vertical ray from \((t,y)\) meets the boundary image once, giving
+winding number one modulo two. If the point were missed, radial projection
+would extend this map to \(M\), although the boundary class maps to zero
+in \(H_1(M;\Ztwo)\) by the relative fundamental class.
+Apply scalar coarea first to \(f_i\) and then to \(H_{i,a}\) on
+the level set \(f_i=t\). Equivalently, apply the area formula to
+\((f_i,H_{i,a})\). With \(N_{i,a}(t,y)\) denoting the number of
+preimages of \((t,y)\), this gives the equality below. The winding
+argument gives the inequality by ensuring at least one preimage for
+every height between the two boundary values.
+\begin{align}
+ \int_{\{f_i\in hI_a\}}|\dd f_i\wedge\dd H_{i,a}|
+ &=\int_{hI_a}\int_{\mathbb R}N_{i,a}(t,y)\,\dd y\,\dd t \notag\\
+ &\ge\int_{hI_a}|H_{i,a}(p_t)-H_{i,a}(q_t)|\,\dd t .
+ \label{eq:coverage}
+\end{align}
+Here the boundary circle is parametrized by increasing arclength, and
+the argument uses its orientation alone.
+
+The right side of \eqref{eq:coverage} bounds
+\(-\int_{\partial M}H_{i,a}\,\dd P_a(f_i)\) from above by changing
+variables on the two arcs. Boundary integration by parts converts this
+quantity to
+\(\sum_{j,b}w_{ij}^{ab}\int_{\partial M}P_a(f_i)\,\dd P_b(f_j)\).
+For \(i<j\), this last integral is
+\(h^2|R_{j-i}\cap(I_a\times I_b)|\) by Green's theorem on the
+boundary parallelogram. The terms with \(i>j\) give the same contributions
+after reversing the pair. Summing \eqref{eq:coverage} over \(i,a\)
+and dividing by two yields
+\begin{equation}\label{eq:area}
+ \frac12\int_M\sum_i|R_i|\,\dd A\ \ge\ \mathcal B .
+\end{equation}
+In particular, a uniform bound \(B\) in \eqref{eq:norm} gives
+\(B\Area(M)\ge\mathcal B\) by Lemma~\ref{lem:rows}.
+
+\section{The compact 24-pair coefficient table}\label{sec:coupling}
+
+Divide \( [-12,12]\) into 48 intervals of width \(1/2\). For a pair
+cell with labels \(a,b\in\{0,\ldots,47\}\), put
+\(r=\min(a,b,47-a,47-b)\) and \(\ell=\min(d,24-d)\). Choose the
+number \(m\) of bins used for this pair by
+\[
+ m=\begin{cases}
+ 48,&r<3\ \text{or }(r=3\ \text{and }\ell\le4),\\
+ 24,&\text{otherwise if }r<6,\\
+ 12,&\text{otherwise}.
+ \end{cases}
+\]
+At that resolution put \(u=\lfloor ma/48\rfloor,\ v=\lfloor mb/48\rfloor\)
+and \(\bar u=m-1-u\). Replace \((d,u,v)\) by the lexicographically least
+triple in its orbit under exchange of \(u,v\), simultaneous reflection,
+and \((d,u,v)\mapsto(24-d,v,\bar u)\). Prefixing this triple with \(m\)
+gives the key. There is one exception: when \(r\ge12\) and \(d\) is
+odd, use the key \((12,\ell,-1,-1)\). Keep only keys occurring on cells
+of positive intersection area with \(R_d\).
+
+The weights are integer numerators divided by \(2048\). For the six
+exceptional keys the numerator is the nearest integer to
+\(8192\sin(\pi\ell/24)\). In increasing order of odd \(\ell\) these
+numerators are \(1069,3135,4987,6499,7568,8122\).
+For the other 391 keys, we specify 16 of the 26 integer mantissas and
+obtain the remaining ten by linear interpolation and rounding. Each key
+selects a mantissa, a power of two and a sign. Appendix~\ref{app:data}
+gives the interpolation nodes and their values, the lookup tables and the rounding convention.
+
+\section{Exact verification for twenty-four pairs}\label{sec:verify}
+
+For a profile of bin labels \(a_0,\ldots,a_{23}\) on the finest grid,
+the step size is at most two and \(a_{24}=47-a_0\). Define its depth
+as \(\min_i\min(a_i,47-a_i)\). On grid lines a perturbation toward a
+generic interior point of the profile polytope preserves all open-cell
+labels. Gradients of coordinates on grid lines vanish almost everywhere
+on those level sets. We may therefore use a neighboring open profile
+in the norm test with the corresponding vectors set to zero.
+
+\paragraph{Covering the profiles.}
+Extend a word of bin labels by its reflected copy, so that shifting
+past the last anchor changes the sign of a coordinate. Signed cyclic
+shifts and reversal preserve the norm (reversal can change the sign
+of \(W\)). Each doubled word therefore has a representative starting
+at its least bin. The following partition specifies the grids on which
+the matrices can be read.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Finest-grid depth & Matrix labels & Enumeration\\
+\midrule
+0--3 & 48 bins & 24 half-unit labels, steps at most 2\\
+4--5 & 24 bins & 24 unit labels, steps at most 1\\
+6--11 & 12 bins & 24 coarse labels admitting a unit-label lift\\
+12 or more & 12 bins & two 12-anchor parity blocks\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle ranges can be enumerated with harmless overlap.
+For the third row, unit depth is 3, 4 or 5. A lexicographically least
+coarse representative starts at coarse bin 1 or 2. If it starts at
+bin 1 its initial unit label must be 3. If it starts at bin 2 the
+initial unit label can be either 4 or 5. Clamping every unit label
+to \([5,18]\) preserves its coarse bin in this case, preserves the step
+bound and commutes with reflection \(u\mapsto23-u\). Thus root 5
+covers both choices. For each root used by the checker,
+propagate the interval of reachable unit labels, expanding by one
+at every step, intersecting with the next coarse bin and imposing
+reachability of the reflected root at step 24. Reachable integer labels
+form an interval, so this procedure covers every lift. In the last row,
+the two parity words each have coarse steps of at most one and end at
+the reflected initial label after twelve steps.
+
+\paragraph{The central norm test.}
+Order the even coordinates first. The off-diagonal block of \(W\) is a
+fixed matrix \(C\), since the six odd-gap coefficients in this range
+depend only on the gap. The two diagonal blocks \(V_e,V_o\) depend on
+their respective parity words. Choose a rational symmetric matrix \(R\)
+and check exactly that
+\[
+ \begin{pmatrix}R&C\\C^{\mathsf T}&R\end{pmatrix}\succeq0 .
+\]
+The checker uses the symmetric Toeplitz matrix \(2048R_{ij}=q_{|i-j|}\),
+where
+\[
+(q_0,\ldots,q_6)=(8204,7912,7094,5792,4096,2120,0),\qquad
+q_{12-k}=-q_k\quad(1\le k\le5).
+\]
+The sign rule makes \(R\) invariant under a cyclic shift with an
+antipodal sign change at the wrap. Reversing the coordinates also
+preserves \(R\). Thus the same allowance applies to every member of a
+parity representative's orbit. The checker certifies the displayed
+block inequality by the positivity test below.
+Conjugating by a constant phase on the odd
+block replaces \(C\) by \(\mathrm iC\). For each of the 4,641 parity
+representatives, find a diagonal \(D_P\) with
+\(D_P+\mathrm iV_P-R\succeq0\) and \(\operatorname{tr}D_P\le U\).
+Adding these two block inequalities to the cross-block inequality gives
+\(D+\mathrm iW\succeq0\) with \(\operatorname{tr}D\le2U\). This proves
+\eqref{eq:norm} by \eqref{eq:tang-norm}. For the first three depth ranges the checker
+applies the trace bound directly to each 24-coordinate matrix.
+On the 48- and 24-bin grids, it skips a profile only when every
+upper-triangular coefficient matches one already checked on that grid.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Profile family & Matrices checked\\
+\midrule
+48-bin labels & 28,260\\
+24-bin labels & 24,155\\
+12-bin labels with a unit-label lift & 544,419\\
+Central parity blocks & 4,641\\
+\midrule
+Total & 601,475\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{One positivity test.}
+For each local matrix the verifier proposes an integer diagonal within
+the trace budget. The proof uses only the budget and the following
+positivity test on the resulting Hermitian matrix. After multiplication
+by a positive integer scale, write the matrix at one elimination step as
+\[
+ \begin{pmatrix}p&z^*\\z&H\end{pmatrix}.
+\]
+Require \(p>0\). In the lower triangle of \(zz^*/p\), round each real
+and imaginary part to a nearest integer and use Hermitian symmetry for
+the upper triangle. Write \(T\) for that rounded matrix and \(r\) for
+its dimension. Each off-diagonal rounding error has modulus at most
+\(1/\sqrt{2}\), and each diagonal error is at most \(1/2\).
+Every absolute row sum of \(T-zz^*/p\) is therefore at most \(r\).
+Consequently
+\[
+ H-T-rI \ \preceq\ H-zz^*/p .
+\]
+Repeat on the integer matrix on the left. Positive pivots down to the
+last scalar prove positivity of the original matrix by the Schur
+complement criterion. The verifier checks bounds before multiplying
+pivot entries in fixed-width arithmetic. The common coupling matrix
+uses the same elimination, bringing the total to 601,475 local checks
+and one shared check. Appendix~\ref{app:verifier} lists the complete verifier.
+The accompanying Lean package checks the integer diagonals independently,
+using a proved real symmetric Schur test on the realification. Its central
+witnesses use a stronger auxiliary allowance; Lean proves that its
+difference from \(R\) is positive semidefinite.
+
+\paragraph{Boundary action and pointwise budget.}
+On the half-unit grid, a clipped square with \(c\) corners in \(R_d\)
+has area \(\max(0,c-2)/8\) in \(X\)-coordinates. Indeed, the edges of
+\(R_d\) run along grid diagonals and its vertices are grid vertices.
+Summing \eqref{eq:action} over the 23 gaps and checking the pointwise
+norm give, respectively,
+\[
+ \frac{\mathcal B}{\pi^2}=\frac{587\,145\,653}{98\,304},
+ \qquad U=\frac{19\,902\,141}{2\,048}.
+\]
+Dividing the action by \(U\) in \eqref{eq:area} proves the 24-pair assertion of Theorem~\ref{thm:main} and gives
+\begin{equation}\label{eq:constant}
+ C_{24}=\frac{587\,145\,653}{955\,302\,768}\,\pi^2 .
+\end{equation}
+
+\paragraph{Application to Tang's reported bound.}
+Tang combines two 56-pair forms whose coefficients depend on pairs of
+distance coordinates. Proposition~5.1 and the inheritance argument
+bound the signed norm and give the boundary action. Their ratio gives the reported bound \(C_{\mathrm{Tang}}\approx 6.0657\).
+The coarea argument extends this bound to nonorientable isometric
+fillings, conditional on Proposition~5.1. Independent verification
+requires the supplement described in Appendix~A, which was unavailable
+to us.~\cite[Proposition~5.1 and Appendix~A]{tang}
+
+\section{A certificate on ninety-six antipodal pairs}\label{sec:ninety-six}
+
+Take \(n=96\), so the 192 boundary points have successive spacing
+\(\pi/96\). The unit intervals \(I_a=(-48+a,-47+a)\) give labels
+\(0\le a<96\). The corresponding word \(r=(r_0,\ldots,r_{95})\)
+has steps of size at most one and \(r_{96}=95-r_0\). As in
+Section~\ref{sec:verify}, its depth is the least distance of any label
+from either end of the label range. Signed rotation and reversal give
+the symmetries used to enumerate representatives.
+
+\paragraph{Building the form.}
+Separate the anchors with even indices from those with odd indices and
+coarsen each label by \(a\mapsto\lfloor a/2\rfloor\). Each parity then
+has 48 coordinates and steps of size at most one. Start with a certified
+48-pair table \(V\) in integer units of \(1/P\), where \(P=2048\).
+With \(c=\lfloor a/2\rfloor\) and \(c'=\lfloor b/2\rfloor\), the
+numerators of the new weights have the form
+\[
+ P w_{d,a,b}=E_{d,a,b}+
+ \begin{cases}
+ V_{d/2,c,c'}+\Delta_{d/2,c,c'},&d\ \text{even},\\
+ S_{d,c,c'},&d\ \text{odd}.
+ \end{cases}
+\]
+Here \(\Delta\) adjusts entries inside each parity block and \(E\)
+adjusts entries on the 96-label grid. The odd gaps couple the two parity
+blocks. Their table \(S\) is built from the 24 odd Fourier modes
+\(1,3,\ldots,47\). Each mode has two integer \(3\times3\) factors.
+The difference of their Gram matrices supplies the signed coupling,
+and their sum supplies its diagonal-block allowance. The gates for
+these factors depend on the coarse label's distance from the ends of
+the grid. The verifier checks positivity of each rounded Fourier kernel
+by exact elimination before combining it with the Gram factors.
+The final layer stores 315 entries for \(\Delta\), 432 factor entries,
+and 600 entries for \(E\), with symmetry determining repeated entries.
+
+\paragraph{Which profiles require a check?}
+At depths 0, 1 and 2 the verifier checks the full 96-coordinate matrix.
+There are 43 further symmetry classes of fine-grid corrections that a
+deeper word can encounter. All words of depth at least 3 meeting one
+of these corrections receive the same direct test. For the remaining
+words, the two parity tests and the positive coupling kernel bound
+the full matrix by the block argument of Section~\ref{sec:verify}.
+In that step rounding an odd-gap entry costs at most \(1/(2P)\);
+the full norm budget reserves \(48^2/(2P)\) for the cross-block entries.
+The parity check in turn uses the certified bound for \(V\) once the
+coarse word is deep enough to avoid the modified entries.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Canonical profiles & Direct, 96 coordinates & Parity, 48 coordinates\\
+\midrule
+Depth 0 & 48 & \textemdash\\
+Depth 1 & 73,602 & 9,154\\
+Depth 2 & 35,398,286 & 1,129,830\\
+Deeper words meeting a correction & 3,245,568 & 2,172,207\\
+\midrule
+Total & 38,717,504 & 3,311,191\\
+\bottomrule
+\end{tabular}
+\end{center}
+A fine word reaching the parity test has depth at least 3, so its
+coarsened parities have depth at least 1. The final row of cases on the
+parity side accounts for 46 additional symmetry classes of corrections.
+Independent counts of walks with fixed endpoints check the incidences
+of the additional classes. The verifier bounds the required norms by integer matrix inequalities.
+For example, a diagonal proved for one word can be used for a nearby word
+if the available trace slack covers twice the sum of the absolute changes
+above the diagonal. Adding the absolute change to both incident diagonal
+entries gives a positive semidefinite correction.
+The inherited 48-pair certificate itself uses a separate 24-pair table.
+That table and its coefficients are included with the 96-pair data.
+The compact example in Section~\ref{sec:coupling} has its own weights.
+
+\paragraph{Boundary action and area.}
+For a unit bin square let \(m_{d,a,b}=2|R_d\cap(I_a\times I_b)|\).
+The sides of \(R_d\) follow grid diagonals and its vertices are grid points, so
+\(m_{d,a,b}\in\{0,1,2\}\). Writing \(T_{d,a,b}=Pw_{d,a,b}\),
+the exact sum and the verified physical norm budget are
+\[
+ \frac{\mathcal B}{\pi^2}
+ =\frac{\sum_{d,a,b}(96-d)\,T_{d,a,b}\,m_{d,a,b}}{2\cdot96^2P}
+ =\frac{2\,395\,288\,871}{98\,304},
+ \qquad B=\frac{627\,593}{16}.
+\]
+An independent integration in vertical slices gives the same rational
+action. Dividing by \(B\) in \eqref{eq:area} proves the 96-pair assertion
+of Theorem~\ref{thm:main}. The gain over the compact 24-pair example is
+\(C_{96}-C_{24}\approx0.064928\). Appendix~\ref{app:replay96} gives
+the data and commands for reproducing this calculation.
+
+\section*{Further directions}
+AI-assisted optimization golf has improved the finite certificates and yielded
+a new state-of-the-art bound. But optimizing the coefficients alone seems
+unlikely to reach the conjectured bound of \(2\pi\). The rational cell certificates discussed here
+give rational multiples of \(\pi^2\). Equality with \(2\pi\) would
+require the multiplier to be \(2/\pi\), which is transcendental. A sequence
+of such bounds could converge to \(2\pi\). This route would require
+constructing a family of certificates and proving that its gap to
+\(2\pi\) tends to zero.
+
+\newpage
+\begin{thebibliography}{BCIK05}
+\small
+\bibitem[Gro83]{gromov} M. Gromov, \emph{Filling Riemannian manifolds}, J. Differential
+  Geom. 18 (1983), 1--147. \href{https://doi.org/10.4310/jdg/1214509283}{DOI}.
+\bibitem[BCIK05]{bangert} V. Bangert, C. B. Croke, S. V. Ivanov and M. G. Katz,
+  \emph{Filling area conjecture and ovalless real hyperelliptic surfaces},
+  Geom. Funct. Anal. 15 (2005), 577--597.
+  \href{https://arxiv.org/abs/math/0405583}{arXiv:math/0405583}.
+\bibitem[IK04]{ivanovkatz} S. V. Ivanov and M. G. Katz, \emph{Generalized degree
+  and optimal Loewner-type inequalities}, Israel J. Math. 141 (2004),
+  221--233. \href{https://arxiv.org/abs/math/0405019}{arXiv:math/0405019}.
+\bibitem[BW26]{briggs} J. Briggs and C. Wells, \emph{A discrete view of Gromov's
+  filling area conjecture}, 2026.
+  \href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859}.
+\bibitem[CLZ26]{chen} L. Chen, X. Li and Y. Zhong, \emph{A Fourier approach to
+  Gromov's filling area conjecture}, 2026.
+  \href{https://arxiv.org/abs/2609.08251}{arXiv:2609.08251}.
+\bibitem[Z\"us26]{zuest} R. Z\"ust, \emph{Examples of absolutely minimal polyhedral
+  chains in maximum norm spaces}, 2026.
+  \href{https://arxiv.org/abs/2610.29593}{arXiv:2610.29593}.
+\bibitem[Tan26]{tang} Q. Tang, \emph{A lower bound for the filling area of the circle},
+  2026. \href{https://hexagonmath.org/pdf/2611.00218v2}{Hexagon:2611.00218v2}.
+\end{thebibliography}
+
+\appendix
+\section{Replaying the 96-pair certificate}\label{app:replay96}
+
+The \attachreplay{\textcolor{teal!75!black}{attached replay archive}}
+(\texttt{filling-area-replay.zip}) contains the coefficient files,
+the Python and C++ verifiers, and the rules that generate the profile lists.
+The following three files specify successive layers relative to the
+starting table reconstructed by \texttt{baseline.py}.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Layer & Coefficient file within the archive & Stored integers\\
+\midrule
+24 pairs & \texttt{correct48d3/parent24.json} & 956\\
+48 pairs & \texttt{dualdepth96/parent48.json} & 1,616\\
+96 pairs & \texttt{dualdepth96/frontload/proof-scan-00128.json} & 1,347\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts include the coefficient arrays and Gram factors. The three
+JSON files together occupy 24,399 bytes and also record the rational
+budgets and verification metadata. The 96-pair file has SHA-256 digest
+\begin{center}\footnotesize\ttfamily
+c2c806a7b9943577f1bc7c8e8e5a6040efbf7f7a04377dadda07b6f2b8630ac1
+\end{center}
+
+Extract the archive into an empty directory. With Python 3.11, NumPy,
+SciPy, Clarabel and a C++17 compiler, run the following commands there.
+The generated lists used by this certificate occupy about 7~GiB.
+\begin{Verbatim}[fontsize=\small]
+python3.11 prepare_replay.py --audit-lists
+python3.11 replay_certificate.py --baseline --workers 4
+python3.11 geometry_check.py dualdepth96 \
+    dualdepth96/frontload/proof-scan-00128.json
+\end{Verbatim}
+The first command builds the native routines and checks the counts of
+canonical words. The second verifies the starting certificate, the
+inherited layers and the 96-pair norm bound. The third integrates the
+reconstructed boundary action independently. Its action and budget,
+in physical units, are \(2395288871/98304\) and \(627593/16\).
+
+The \attachtranscript{\textcolor{teal!75!black}{replay transcript}}
+records a second verification of the winning 96-pair coefficients, starting
+at the first profile. It was completed after the search record in the archive.
+The 96-pair
+checks use exact integer arithmetic for the decisive inequalities.
+The Lean verification described in Section~\ref{sec:verify} covers
+the compact 24-pair example.
+
+\clearpage
+\section{Reconstructing the 24-pair weights}\label{app:data}
+\small
+
+Sort the 391 nonexceptional keys of Section~\ref{sec:coupling}
+lexicographically. Read one selector byte \(b\) per key from the Base64
+string below, ignoring line breaks. All indices start at zero.
+Let \(t=S_{b\bmod 80}\) and write \(t=26q+k\), with \(0\le k<26\).
+The integer numerator is
+\[
+  \begin{cases}
+    \phantom{-}\operatorname{round}(2^{q-3}M_k), & b<80,\\
+    -\operatorname{round}(2^{q-3}M_k), & b\ge80.
+  \end{cases}
+\]
+Round to the nearest integer, taking the even integer at a tie, and divide the
+numerator by \(2048\) to obtain the weight. For example, the first byte is
+zero. It selects \(S_0=171=26\cdot6+15\) and \(M_{15}=12541\), so the
+first weight is \(8\cdot12541/2048\).
+
+The 16 interpolation nodes \(k\) and their values \(M_k\) are listed in
+corresponding columns below.
+\begin{verbatim}
+ k        0     3     4     6     7      8     10     11
+ M_k   8118  8829  8900  9458  9882  10039  10689  10823
+
+ k       12     15     16     19     22     23     24     25
+ M_k  11414  12541  13100  14174  14768  15420  15615  16066
+\end{verbatim}
+Between consecutive listed positions \(u<v\), set
+\[
+ M_k=\operatorname{round}\!\left(\frac{(v-k)M_u+(k-u)M_v}{v-u}\right)
+ \qquad (u<k<v),
+\]
+using the same nearest-even convention.
+The 80 lookup entries \(S_j\), in order, are
+\begin{verbatim}
+171  173  121  150  203  157  180  187  165  136  247  228  199  205  173  233
+223  214  191  169  90  88  116  131  181  161  19  208  212  221  197  220
+196  142  109  194  207  144  220  217  218  190  178  164  187  210  200  216
+231  215  240  227  246  258  256  235  266  239  335  305  334  312  287  297
+290  263  282  248  250  263  261  284  264  269  252  232  195  225  237  245
+\end{verbatim}
+The selector bytes, in key order, are
+{\small
+\begin{verbatim}
+AAECAwQFVlZXUVhTWVkKCwwNDgEPEA0REhMFFBVmUmZnZxgEGRobBhMOBBEcExAd
+HhMfIBMIBWRSFVNTZnFyUlUUFBQUFyMkBCUbJicHFQsQDA4TKBIZBRkFGgkhIWdk
+FRYiIiIiKSoDZCsjLA4IIy0NLi4rHygnKC8vUyIaZFVjFRplZGpyAx8JHjAgMTIz
+NDUcDTY3LTg2OSgDGxgYBhcSJGQJAwQEA2kYDSkrKi4EDCMDZiElAmZlFxcFVQEG
+AQUSEiASGBcFISElFRgFIQByAwgDAiUAByoDAwIXCRZSExQUGXUTDiUbLzo7PD0+
+P0BBQkFDRDB/RTMNRkdISDk+SUk0D0oxSzRMIU0QTk1NHjFPRDc3JAQyTCgPKWYC
+MDATE1ksAA0vCAgaZxEfAAQxExcHBwQEZC8uEy0jGSobGyMjBRgGGisOFVkCAhkZ
+FxgOFA4IFwAsLA4OIQ4BFysIFCUCAiEhFyorFw4DagUAAAMDIg4rFisFFCIhIRcX
+IgACCBkODg==
+\end{verbatim}
+}
+The six odd-gap weights are given in Section~\ref{sec:coupling}.
+
+\clearpage
+\section{The 24-pair Python verifier}\label{app:verifier}
+\normalsize
+The following 244-line program verifies the finite certificate in
+Section~\ref{sec:verify}. It reconstructs the weights in Appendix~\ref{app:data},
+checks their boundary action, and applies the same integer positivity
+test to 601,475 profile matrices and one common coupling matrix.
+With Python 3.11 and NumPy installed, run
+\begin{verbatim}
+python3.11 VerifyTwentyFourPairFrozen16Uniform.py
+\end{verbatim}
+A successful run prints the four counts in Section~\ref{sec:verify}
+and the area multiplier \(587145653/955302768\).
+Line numbers refer to the original Python source.
+\VerbatimInput[fontsize=\footnotesize,numbers=left,numbersep=7pt,
+  xleftmargin=2em,breaklines,breakanywhere,breakautoindent=false,
+  breakindent=1em]{VerifyTwentyFourPairFrozen16Uniform.py}
+
+\end{document}

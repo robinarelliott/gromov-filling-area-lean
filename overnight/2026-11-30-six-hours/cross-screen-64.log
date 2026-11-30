@@ -1,0 +1,10 @@
+Additional interior orbits 43 complete extra profiles 3245568
+Extra direct parity orbits 46 fully enumerated deep 48-words 2172207
+Frozen deep-interior scale 10041075/10030216 extra free depth-3 coefficients 140 complete parity rows 72710655
+scan-00064.npz grid 0 rows 1573 index 1866870 SDP 19618.73583644268 planar 19618.73558629981 implied score 6.13449190213436
+scan-00064.npz grid 0 rows 1573 index 1866865 SDP 19616.43630397396 planar 19616.436053836125 implied score 6.135211016610072
+scan-00064.npz grid 0 rows 1573 index 1866889 SDP 19615.92553655686 planar 19615.92528641488 implied score 6.135370767720386
+scan-00064.npz grid 1 rows 211 index 32799 SDP 19631.558048962306 planar 19631.557548534518 implied score 6.130485202377116
+scan-00064.npz grid 1 rows 211 index 10826 SDP 19619.51085164369 planar 19619.510351040273 implied score 6.134249575783282
+scan-00064.npz grid 1 rows 211 index 140338 SDP 19613.80606467898 planar 19613.80556417974 implied score 6.13603375713507
+Pooled hard-profile score scan-00064.npz 6.130485202377116

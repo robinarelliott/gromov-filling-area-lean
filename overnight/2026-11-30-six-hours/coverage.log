@@ -1,0 +1,17 @@
+n=48 q=1 root=2 orbits=1129830 rooted=2503456 independent-DP=2503456 PASS
+n=48 q=1 root=3 orbits=69399464 rooted=160094032 independent-DP=160094032 PASS
+n=48 q=2 root=0 orbits=24 rooted=48 independent-DP=48 PASS
+n=48 q=2 root=1 orbits=9776 rooted=19598 independent-DP=19598 PASS
+n=48 q=2 root=2 orbits=1289034 rooted=2596558 independent-DP=2596558 PASS
+n=48 q=2 root=3 orbits=87080531 rooted=176542284 independent-DP=176542284 PASS
+n=48 q=4 root=0 orbits=24 rooted=48 independent-DP=48 PASS
+n=48 q=4 root=1 orbits=9800 rooted=19600 independent-DP=19600 PASS
+n=48 q=4 root=2 orbits=1299456 rooted=2598958 independent-DP=2598958 PASS
+n=96 q=1 root=0 orbits=48 rooted=96 independent-DP=96 PASS
+n=96 q=1 root=1 orbits=73602 rooted=151808 independent-DP=151808 PASS
+n=96 q=1 root=2 orbits=35398286 rooted=74536640 independent-DP=74536640 PASS
+n=96 q=2 root=0 orbits=48 rooted=96 independent-DP=96 PASS
+n=96 q=2 root=1 orbits=76000 rooted=152094 independent-DP=152094 PASS
+n=96 q=2 root=2 orbits=37565266 rooted=75278110 independent-DP=75278110 PASS
+n=192 q=1 root=0 orbits=96 rooted=192 independent-DP=192 PASS
+n=192 q=1 root=1 orbits=589570 rooted=1197568 independent-DP=1197568 PASS
